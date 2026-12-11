@@ -1,5 +1,8 @@
 1.3.1 / WIP
 ===================
+Improvements:
+- [SELV3-911](https://openlmis.atlassian.net/browse/SELV3-911)
+  - Accepted the pre-2011 Mozambican plate format (AAA1234, written without separators like the current one) for the truck registration in the Confirm Shipment modal, alongside the current format (AAA123XX).
 
 1.3.0 / 2026-11-16
 ===================

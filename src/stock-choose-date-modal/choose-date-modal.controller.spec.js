@@ -115,17 +115,29 @@ describe('ChooseDateModalController', function() {
             expect(vm.truckRegistration).toEqual('ABC123XX');
         });
 
-        it('should flag a truck registration that does not match the plate format', function() {
-            vm.truckRegistration = 'ABC12MP';
+        it('should flag a truck registration that does not match either plate format', function() {
+            ['ABC12MP', 'ABC-123-MP', 'ABC 123 MP', 'ABC123mp', 'ABC123MP ',
+                'MLY 01-81', 'MLY-01-81', 'MLY 0181', 'mly0181', 'ML0181', 'MLY018', 'MLY01811']
+                .forEach(function(value) {
+                    vm.truckRegistration = value;
 
-            expect(vm.isTruckRegistrationInvalid()).toBe(true);
+                    expect(vm.isTruckRegistrationInvalid()).toBe(true, value);
+                });
         });
 
-        it('should not flag a valid or empty truck registration', function() {
+        it('should not flag a valid truck registration', function() {
             vm.truckRegistration = 'ABC123MP';
 
             expect(vm.isTruckRegistrationInvalid()).toBe(false);
+        });
 
+        it('should not flag a valid old-format truck registration', function() {
+            vm.truckRegistration = 'MLY0181';
+
+            expect(vm.isTruckRegistrationInvalid()).toBe(false);
+        });
+
+        it('should not flag an empty truck registration', function() {
             vm.truckRegistration = '';
 
             expect(vm.isTruckRegistrationInvalid()).toBe(false);

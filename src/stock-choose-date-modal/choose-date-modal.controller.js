@@ -61,6 +61,11 @@
         // Keep byte-identical with the BE validator (AdditionalShipmentInfoValidator.TRUCK_REGISTRATION_PATTERN).
         var truckRegistrationPattern = /^[A-Z]{3}[0-9]{3}[A-Z]{2}$/;
 
+        // Pre-2011 plate format, still in use on older vehicles: three letters, four digits. On the plate the
+        // digits are split as "MLY 01-81"; like the current format it is entered without separators (MLY0181).
+        // Keep byte-identical with the BE validator (AdditionalShipmentInfoValidator.OLD_TRUCK_REGISTRATION_PATTERN).
+        var oldTruckRegistrationPattern = /^[A-Z]{3}[0-9]{4}$/;
+
         // Uppercase the truck registration as the user types so it matches the required format.
         vm.formatTruckRegistration = function() {
             if (vm.truckRegistration) {
@@ -72,7 +77,9 @@
         // openlmis-invalid directly (instead of ng-pattern) so the field shows only this message,
         // not the raw "pattern" validation-key on top of it.
         vm.isTruckRegistrationInvalid = function() {
-            return !!vm.truckRegistration && !truckRegistrationPattern.test(vm.truckRegistration);
+            return !!vm.truckRegistration
+                && !truckRegistrationPattern.test(vm.truckRegistration)
+                && !oldTruckRegistrationPattern.test(vm.truckRegistration);
         };
         // SELV3-846: ends here
 
