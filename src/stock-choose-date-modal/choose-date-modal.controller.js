@@ -61,10 +61,10 @@
         // Keep byte-identical with the BE validator (AdditionalShipmentInfoValidator.TRUCK_REGISTRATION_PATTERN).
         var truckRegistrationPattern = /^[A-Z]{3}[0-9]{3}[A-Z]{2}$/;
 
-        // Pre-2011 plate format, still in use on older vehicles: three letters, four digits. On the plate the
-        // digits are split as "MLY 01-81"; like the current format it is entered without separators (MLY0181).
+        // Pre-2011 plate format, still in use on older vehicles: three letters, a space, four digits
+        // (e.g. MLY 0181). The space is required; the hyphen shown on the plate (MLY 01-81) is not entered.
         // Keep byte-identical with the BE validator (AdditionalShipmentInfoValidator.OLD_TRUCK_REGISTRATION_PATTERN).
-        var oldTruckRegistrationPattern = /^[A-Z]{3}[0-9]{4}$/;
+        var oldTruckRegistrationPattern = /^[A-Z]{3} [0-9]{4}$/;
 
         // Uppercase the truck registration as the user types so it matches the required format.
         vm.formatTruckRegistration = function() {
