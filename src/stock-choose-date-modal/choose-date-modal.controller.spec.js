@@ -117,7 +117,7 @@ describe('ChooseDateModalController', function() {
 
         it('should flag a truck registration that does not match either plate format', function() {
             ['ABC12MP', 'ABC-123-MP', 'ABC 123 MP', 'ABC123mp', 'ABC123MP ',
-                'MLY0181', 'MLY 01-81', 'MLY-0181', 'MLY  0181', 'mly 0181', 'ML 0181', 'MLY 01811']
+                'MLY0181', 'MLY 0181', 'MLY01-81', 'MLY-01-81', 'MLY 01 81', 'mly 01-81', 'ML 01-81']
                 .forEach(function(value) {
                     vm.truckRegistration = value;
 
@@ -132,7 +132,7 @@ describe('ChooseDateModalController', function() {
         });
 
         it('should not flag a valid old-format truck registration', function() {
-            vm.truckRegistration = 'MLY 0181';
+            vm.truckRegistration = 'MLY 01-81';
 
             expect(vm.isTruckRegistrationInvalid()).toBe(false);
         });
